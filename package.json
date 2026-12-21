@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "scripts": {
+    "dev:css": "npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --watch"
+  }
+}

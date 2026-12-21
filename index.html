@@ -1,11 +1,478 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prachi Sharma</title>
+    <title>Prachi Sharma | Python Backend Developer</title>
+    <meta name="description" content="Portfolio of Prachi Sharma, Python Backend Developer.">
+    <link rel="stylesheet" href="css/output.css">
+    <style>
+        .greet { grid-area: 1 / 1; opacity: 0; animation: greet 10s infinite; }
+        @keyframes greet {
+            0%, 20%, 100% { opacity: 0; }
+            3%, 17% { opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .greet { animation: none; }
+            .greet:first-child { opacity: 1; }
+        }
+        body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FF6F61' stroke='%23F7F0E3' stroke-width='2'/%3E%3C/svg%3E") 16 16, auto; }
+        a, label, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FF6F61' fill-opacity='0.35' stroke='%23FF6F61' stroke-width='2'/%3E%3C/svg%3E") 16 16, pointer; }
+        .type { display: block; width: 0; overflow: hidden; white-space: pre; border-right: 2px solid transparent; box-sizing: content-box; animation-duration: 14s; animation-iteration-count: infinite; }
+        @keyframes type0 {
+            0%, 3.9% { width: 0; border-right-color: transparent; }
+            4.0% { width: 0; border-right-color: #FF6F61; }
+            17.73% { width: calc(var(--n) * 1ch); border-right-color: #FF6F61; }
+            18.03%, 94% { width: calc(var(--n) * 1ch); border-right-color: transparent; }
+            95%, 100% { width: 0; border-right-color: transparent; }
+        }
+        @keyframes type1 {
+            0%, 17.63% { width: 0; border-right-color: transparent; }
+            17.73% { width: 0; border-right-color: #FF6F61; }
+            31.84% { width: calc(var(--n) * 1ch); border-right-color: #FF6F61; }
+            32.14%, 94% { width: calc(var(--n) * 1ch); border-right-color: transparent; }
+            95%, 100% { width: 0; border-right-color: transparent; }
+        }
+        @keyframes type2 {
+            0%, 31.74% { width: 0; border-right-color: transparent; }
+            31.84% { width: 0; border-right-color: #FF6F61; }
+            47.53% { width: calc(var(--n) * 1ch); border-right-color: #FF6F61; }
+            47.83%, 94% { width: calc(var(--n) * 1ch); border-right-color: transparent; }
+            95%, 100% { width: 0; border-right-color: transparent; }
+        }
+        @keyframes type3 {
+            0%, 47.43% { width: 0; border-right-color: transparent; }
+            47.53% { width: 0; border-right-color: #FF6F61; }
+            64.0% { width: calc(var(--n) * 1ch); border-right-color: #FF6F61; }
+            64.3%, 94% { width: calc(var(--n) * 1ch); border-right-color: transparent; }
+            95%, 100% { width: 0; border-right-color: transparent; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .type { animation: none; width: auto; border-right: 0; }
+        }
+        .story-dot { box-shadow: 0 0 0 4px #14213D, 0 0 14px 4px rgba(255,111,97,.6); animation: glow 2.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .4s); }
+        .story-item:nth-child(1) .story-dot { --i: 0; }
+        .story-item:nth-child(2) .story-dot { --i: 1; }
+        .story-item:nth-child(3) .story-dot { --i: 2; }
+        .story-item:nth-child(4) .story-dot { --i: 3; }
+        @keyframes glow {
+            50% { box-shadow: 0 0 0 4px #14213D, 0 0 26px 9px rgba(255,111,97,.9); }
+        }
+        .story-line { transform-origin: left; box-shadow: 0 0 10px rgba(255,111,97,.5); }
+        @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        @supports (animation-timeline: view()) {
+            .story-line { animation: draw linear both; animation-timeline: view(); animation-range: entry 10% entry 100%; }
+            .story-item { animation: reveal linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--i) * 10%) entry calc(60% + var(--i) * 10%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .story-dot, .story-line, .story-item { animation: none; }
+        }
+        @keyframes pop { from { opacity: 0; transform: translateY(40px) scale(.94); } to { opacity: 1; transform: none; } }
+        @supports (animation-timeline: view()) {
+            .skill-item { animation: pop linear both; animation-timeline: view(); animation-range: entry calc(var(--c) * 8%) entry calc(45% + var(--c) * 8%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .skill-item { animation: none; }
+        }
+        @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        @keyframes spin { to { --angle: 360deg; } }
+        .glow-card::before {
+            content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+            background: conic-gradient(from var(--angle), transparent 0%, transparent 65%, #FF6F61 85%, #FFC9B5 95%, transparent 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: spin 7s linear infinite; animation-delay: calc(var(--c, 0) * -1.7s);
+        }
+        .skill-item:nth-child(4n+1) .glow-card { --c: 0; }
+        .skill-item:nth-child(4n+2) .glow-card { --c: 1; }
+        .skill-item:nth-child(4n+3) .glow-card { --c: 2; }
+        .skill-item:nth-child(4n+4) .glow-card { --c: 3; }
+        @keyframes tagpop { from { opacity: 0; scale: .5; } to { opacity: 1; scale: 1; } }
+        @supports (animation-timeline: view()) {
+            .skill-tag { animation: tagpop linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--t) * 12%) entry calc(60% + var(--t) * 12%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .glow-card::before { animation: none; opacity: 0; }
+            .skill-tag { animation: none; }
+        }
+        .skill-item { position: relative; perspective: 900px; }
+        .glow-card { transform: translateY(var(--ty, 0)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); will-change: transform; }
+        .tilt-zones { display: none; }
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+            .tilt-zones { position: absolute; inset: 0; z-index: 20; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+            .skill-item:hover .glow-card { --ty: -4px; border-color: rgba(255,111,97,.5); box-shadow: 0 18px 40px rgba(255,111,97,.22); }
+        .skill-item:has(.z00:hover) .glow-card { --rx: 8deg; --ry: -8deg; }
+        .skill-item:has(.z01:hover) .glow-card { --rx: 8deg; --ry: 0deg; }
+        .skill-item:has(.z02:hover) .glow-card { --rx: 8deg; --ry: 8deg; }
+        .skill-item:has(.z10:hover) .glow-card { --rx: 0deg; --ry: -8deg; }
+        .skill-item:has(.z11:hover) .glow-card { --rx: 0deg; --ry: 0deg; }
+        .skill-item:has(.z12:hover) .glow-card { --rx: 0deg; --ry: 8deg; }
+        .skill-item:has(.z20:hover) .glow-card { --rx: -8deg; --ry: -8deg; }
+        .skill-item:has(.z21:hover) .glow-card { --rx: -8deg; --ry: 0deg; }
+        .skill-item:has(.z22:hover) .glow-card { --rx: -8deg; --ry: 8deg; }
+        }
+        .project-card:hover { --ty: -4px; border-color: rgba(255,111,97,.5); box-shadow: 0 18px 40px rgba(255,111,97,.22); }
+        @media (min-width: 1024px) {
+            .project-card { container-type: inline-size; }
+            .project-body { padding: 1.6cqw 2.6cqw; }
+            .project-body h3 { font-size: 2.6cqw; line-height: 1.15; }
+            .project-body p { margin-top: 1.2cqw; font-size: 1.7cqw; line-height: 1.4; }
+            .project-body ul { margin-top: 1.2cqw; gap: .6cqw; }
+            .project-body li { padding: .35cqw .9cqw; font-size: 1.15cqw; }
+            .project-body a.project-gh { margin-top: 2.4cqw; padding: .9cqw 2cqw; font-size: 1.45cqw; border-width: .18cqw; }
+        }
+        .contact-card:hover { --ty: -6px; border-color: rgba(255,111,97,.5); box-shadow: 0 18px 40px rgba(255,111,97,.22); }
+        .quote:has([name="need"]:checked) .seg1,
+        .quote:has([name="start"]:checked) .seg2,
+        .quote:has([name="budget"]:checked) .seg3,
+        .quote:has([name="email"]:valid:not(:placeholder-shown)) .seg4 { background: #FF6F61; }
+        .portrait {
+            -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+            -webkit-mask-composite: source-in; mask-composite: intersect;
+        }
+    </style>
 </head>
-<body>
-    
+<body class="bg-[#14213D] text-[#F7F0E3]/75 antialiased">
+
+    <header class="sticky top-0 z-50 px-4 pt-4">
+        <nav class="relative ml-auto flex w-fit items-center rounded-full border border-[#F7F0E3]/15 bg-[#14213D]/80 px-4 py-3 shadow-lg backdrop-blur md:mx-auto">
+            <input type="checkbox" id="menu-toggle" class="peer sr-only" aria-label="Toggle menu">
+            <label for="menu-toggle" class="text-[#F7F0E3] peer-focus-visible:outline md:hidden">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </label>
+
+            <ul class="peer-checked:flex absolute right-0 top-full mt-2 hidden w-52 flex-col gap-5 rounded-lg border border-[#F7F0E3]/15 bg-[#14213D] p-6 md:static md:flex md:w-auto md:flex-row md:gap-6 md:mt-0 md:border-0 md:bg-transparent md:p-0">
+                <li><a href="#home" class="rounded-full px-4 py-2 text-[#F7F0E3] transition-colors hover:bg-linear-to-r hover:from-[#FF9A8B] hover:to-[#FFC9B5] hover:text-[#14213D]">Home</a></li>
+                <li><a href="#about" class="rounded-full px-4 py-2 text-[#F7F0E3] transition-colors hover:bg-linear-to-r hover:from-[#FF9A8B] hover:to-[#FFC9B5] hover:text-[#14213D]">About</a></li>
+                <li><a href="#skills" class="rounded-full px-4 py-2 text-[#F7F0E3] transition-colors hover:bg-linear-to-r hover:from-[#FF9A8B] hover:to-[#FFC9B5] hover:text-[#14213D]">Skills</a></li>
+                <li><a href="#projects" class="rounded-full px-4 py-2 text-[#F7F0E3] transition-colors hover:bg-linear-to-r hover:from-[#FF9A8B] hover:to-[#FFC9B5] hover:text-[#14213D]">Projects</a></li>
+                <li><a href="#contact" class="rounded-full px-4 py-2 text-[#F7F0E3] transition-colors hover:bg-linear-to-r hover:from-[#FF9A8B] hover:to-[#FFC9B5] hover:text-[#14213D]">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="bg-[radial-gradient(ellipse_at_center,rgba(255,111,97,0.28),transparent_70%)] mx-auto flex max-w-7xl min-h-[calc(100vh-5rem)] scroll-mt-20 flex-col-reverse items-center justify-center gap-10 px-[5%] py-10 md:flex-row md:justify-between md:gap-16 md:pb-16">
+            <div class="max-w-2xl text-center md:text-left">
+                <p class="grid justify-items-center text-3xl font-bold leading-snug md:justify-items-start md:text-5xl">
+                    <span lang="en" class="greet bg-linear-to-r from-[#FF6F61] to-[#F7F0E3] bg-clip-text text-transparent" style="animation-delay: 0s">Hello</span>
+                    <span lang="ja" class="greet bg-linear-to-r from-[#FF6F61] to-[#F7F0E3] bg-clip-text text-transparent" style="animation-delay: 2s">こんにちは</span>
+                    <span lang="ko" class="greet bg-linear-to-r from-[#FF6F61] to-[#F7F0E3] bg-clip-text text-transparent" style="animation-delay: 4s">안녕하세요</span>
+                    <span lang="hi" class="greet bg-linear-to-r from-[#FF6F61] to-[#F7F0E3] bg-clip-text text-transparent" style="animation-delay: 6s">नमस्ते</span>
+                    <span lang="zh" class="greet bg-linear-to-r from-[#FF6F61] to-[#F7F0E3] bg-clip-text text-transparent" style="animation-delay: 8s">你好</span>
+                </p>
+                <p class="text-2xl text-[#F7F0E3]">I'm</p>
+                <h1 class="mt-2 bg-linear-to-r from-[#F7F0E3] to-[#FF6F61] bg-clip-text text-4xl font-bold text-transparent md:text-7xl">Prachi Sharma</h1>
+                <h2 class="mt-3 text-2xl font-semibold md:text-3xl text-[#F7F0E3]">Python Backend Developer</h2>
+                <p class="mt-5 text-lg md:text-xl leading-relaxed">I build secure REST APIs using Django and Flask, with JWT authentication, background tasks and Docker deployment.</p>
+                <p class="mt-6 flex items-center justify-center gap-2 font-medium text-[#F7F0E3] md:justify-start"><span class="h-2.5 w-2.5 rounded-full bg-green-400" aria-hidden="true"></span>Available for freelance projects</p>
+                <div class="mt-4 flex flex-wrap justify-center gap-4 md:justify-start">
+                    <a href="#projects" class="rounded-full px-8 py-3.5 font-semibold transition hover:-translate-y-0.5 bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] text-[#14213D] shadow-lg shadow-[#FF6F61]/30 hover:shadow-[#FF6F61]/50">View My Projects →</a>
+                    <a href="#contact" class="rounded-full px-8 py-3.5 font-semibold transition hover:-translate-y-0.5 border-2 border-[#FF9A8B] text-[#F7F0E3] hover:bg-[#FF9A8B] hover:text-[#14213D]">Contact Me</a>
+                </div>
+            </div>
+            <div class="relative shrink-0">
+                <div class="absolute inset-0 z-0 scale-110 bg-[radial-gradient(ellipse_at_center,rgba(255,111,97,0.45),transparent_65%)] blur-2xl" aria-hidden="true"></div>
+                <img src="assets/images/profile.png" alt="Prachi Sharma" class="portrait relative h-80 w-64 object-cover object-top md:h-128 md:w-104">
+            </div>
+        </section>
+
+        <section id="about" class="mx-auto flex min-h-screen max-w-7xl scroll-mt-0 flex-col justify-center px-[5%] py-20">
+            <h2 class="text-4xl font-bold text-[#F7F0E3] md:text-5xl">About Me</h2>
+            <div class="mt-10 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+                <div class="space-y-5 text-lg leading-relaxed md:text-xl">
+                    <p class="text-2xl font-semibold text-[#F7F0E3] md:text-3xl">I build the part of your app or website that users never see.</p>
+                    <p>Behind every good app or website is a backend that quietly does its job: storing data safely, handling logins and payments, and staying fast when more people show up. That’s the part I build.</p>
+                    <p>I work in Python with Django, DRF and Flask, and I’ve practised third-party integrations like Stripe in my own projects. What I care about most is getting the basics right: clear structure, secure access and code someone else can read.</p>
+                    <p>I start by listening to the problem you’re trying to solve, then suggest the simplest solution that works. When you work with me, you get honest timelines, regular updates and a backend that’s ready to grow with your project.</p>
+                </div>
+            <div class="space-y-10">
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#F7F0E3]">How I work</h3>
+                        <div class="relative mt-2 h-32">
+                            <div class="story-line absolute left-[12.5%] right-[12.5%] top-1/2 h-0.5 bg-[#FF6F61]/50" aria-hidden="true"></div>
+                            <ol class="relative grid h-full grid-cols-4">
+                            <li class="story-item relative" style="--i:0">
+                                <span class="story-dot absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] ring-4 ring-[#14213D]" aria-hidden="true"></span>
+                                <span class="absolute left-1/2 bottom-[calc(50%+1.25rem)] -translate-x-1/2 text-lg font-semibold text-[#F7F0E3] md:text-xl">Listen</span>
+                            </li>
+                            <li class="story-item relative" style="--i:1">
+                                <span class="story-dot absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] ring-4 ring-[#14213D]" aria-hidden="true"></span>
+                                <span class="absolute left-1/2 top-[calc(50%+1.25rem)] -translate-x-1/2 text-lg font-semibold text-[#F7F0E3] md:text-xl">Plan</span>
+                            </li>
+                            <li class="story-item relative" style="--i:2">
+                                <span class="story-dot absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] ring-4 ring-[#14213D]" aria-hidden="true"></span>
+                                <span class="absolute left-1/2 bottom-[calc(50%+1.25rem)] -translate-x-1/2 text-lg font-semibold text-[#F7F0E3] md:text-xl">Build</span>
+                            </li>
+                            <li class="story-item relative" style="--i:3">
+                                <span class="story-dot absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] ring-4 ring-[#14213D]" aria-hidden="true"></span>
+                                <span class="absolute left-1/2 top-[calc(50%+1.25rem)] -translate-x-1/2 text-lg font-semibold text-[#F7F0E3] md:text-xl">Deliver</span>
+                            </li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-[#F7F0E3]/15 bg-[#0e1730]">
+                        <div class="flex items-center gap-2 border-b border-[#F7F0E3]/15 px-4 py-3" aria-hidden="true">
+                            <span class="h-3 w-3 rounded-full bg-[#FF6F61]"></span>
+                            <span class="h-3 w-3 rounded-full bg-[#FFC9B5]"></span>
+                            <span class="h-3 w-3 rounded-full bg-[#F7F0E3]/40"></span>
+                        </div>
+                        <pre class="overflow-x-auto px-6 py-6 font-mono text-base leading-relaxed text-[#F7F0E3]" aria-label="Example Django REST Framework view"><code><span class="type" style="--n:35; animation-name: type0; animation-timing-function: steps(35, end)"><span class="text-[#FF9A8B]">class</span> <span class="text-[#FFC9B5]">ProjectListView</span>(ListAPIView):</span>
+<span class="type" style="--n:36; animation-name: type1; animation-timing-function: steps(36, end)">    queryset = Project.objects.all()</span>
+<span class="type" style="--n:40; animation-name: type2; animation-timing-function: steps(40, end)">    serializer_class = ProjectSerializer</span>
+<span class="type" style="--n:42; animation-name: type3; animation-timing-function: steps(42, end)">    permission_classes = [IsAuthenticated]</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="mx-auto flex min-h-screen max-w-7xl scroll-mt-0 flex-col justify-center px-[5%] py-20">
+            <h2 class="text-4xl font-bold text-[#F7F0E3] md:text-5xl">Technical Skills</h2>
+            <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+                <div class="skill-item" style="--c:0">
+                <div class="glow-card relative h-full rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 p-6 transition duration-300">
+                    <h3 class="text-lg font-semibold text-[#F7F0E3]">Frontend</h3>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:0">HTML</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:1">CSS</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:2">Tailwind CSS</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:3">Bootstrap</li>
+                    </ul>
+                </div>
+                    <div class="tilt-zones" aria-hidden="true"><i class="z00"></i><i class="z01"></i><i class="z02"></i><i class="z10"></i><i class="z11"></i><i class="z12"></i><i class="z20"></i><i class="z21"></i><i class="z22"></i></div>
+                </div>
+                <div class="skill-item" style="--c:1">
+                <div class="glow-card relative h-full rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 p-6 transition duration-300">
+                    <h3 class="text-lg font-semibold text-[#F7F0E3]">Languages &amp; Frameworks</h3>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:0">Python</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:1">Django</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:2">Django REST Framework</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:3">Flask</li>
+                    </ul>
+                </div>
+                    <div class="tilt-zones" aria-hidden="true"><i class="z00"></i><i class="z01"></i><i class="z02"></i><i class="z10"></i><i class="z11"></i><i class="z12"></i><i class="z20"></i><i class="z21"></i><i class="z22"></i></div>
+                </div>
+                <div class="skill-item" style="--c:2">
+                <div class="glow-card relative h-full rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 p-6 transition duration-300">
+                    <h3 class="text-lg font-semibold text-[#F7F0E3]">Databases</h3>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:0">PostgreSQL</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:1">SQLite</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:2">Redis</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:3">SQL</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:4">Django ORM</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:5">SQLAlchemy</li>
+                    </ul>
+                </div>
+                    <div class="tilt-zones" aria-hidden="true"><i class="z00"></i><i class="z01"></i><i class="z02"></i><i class="z10"></i><i class="z11"></i><i class="z12"></i><i class="z20"></i><i class="z21"></i><i class="z22"></i></div>
+                </div>
+                <div class="skill-item" style="--c:3">
+                <div class="glow-card relative h-full rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 p-6 transition duration-300">
+                    <h3 class="text-lg font-semibold text-[#F7F0E3]">API Development</h3>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:0">REST APIs</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:1">JWT Authentication</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:2">Permissions</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:3">Pagination</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:4">Filtering</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:5">Ordering</li>
+                    </ul>
+                </div>
+                    <div class="tilt-zones" aria-hidden="true"><i class="z00"></i><i class="z01"></i><i class="z02"></i><i class="z10"></i><i class="z11"></i><i class="z12"></i><i class="z20"></i><i class="z21"></i><i class="z22"></i></div>
+                </div>
+                <div class="skill-item" style="--c:0">
+                <div class="glow-card relative h-full rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 p-6 transition duration-300">
+                    <h3 class="text-lg font-semibold text-[#F7F0E3]">Background Tasks &amp; Integrations</h3>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:0">Celery</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:1">Stripe Integration</li>
+                    </ul>
+                </div>
+                    <div class="tilt-zones" aria-hidden="true"><i class="z00"></i><i class="z01"></i><i class="z02"></i><i class="z10"></i><i class="z11"></i><i class="z12"></i><i class="z20"></i><i class="z21"></i><i class="z22"></i></div>
+                </div>
+                <div class="skill-item" style="--c:1">
+                <div class="glow-card relative h-full rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 p-6 transition duration-300">
+                    <h3 class="text-lg font-semibold text-[#F7F0E3]">Testing &amp; Docs</h3>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:0">pytest</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:1">API Documentation</li>
+                    </ul>
+                </div>
+                    <div class="tilt-zones" aria-hidden="true"><i class="z00"></i><i class="z01"></i><i class="z02"></i><i class="z10"></i><i class="z11"></i><i class="z12"></i><i class="z20"></i><i class="z21"></i><i class="z22"></i></div>
+                </div>
+                <div class="skill-item" style="--c:2">
+                <div class="glow-card relative h-full rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 p-6 transition duration-300">
+                    <h3 class="text-lg font-semibold text-[#F7F0E3]">Tools</h3>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:0">Git</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:1">GitHub</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:2">Postman</li>
+                    </ul>
+                </div>
+                    <div class="tilt-zones" aria-hidden="true"><i class="z00"></i><i class="z01"></i><i class="z02"></i><i class="z10"></i><i class="z11"></i><i class="z12"></i><i class="z20"></i><i class="z21"></i><i class="z22"></i></div>
+                </div>
+                <div class="skill-item" style="--c:3">
+                <div class="glow-card relative h-full rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 p-6 transition duration-300">
+                    <h3 class="text-lg font-semibold text-[#F7F0E3]">Deployment</h3>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:0">Docker</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:1">AWS</li>
+                            <li class="skill-tag rounded-full bg-[#FF6F61]/15 px-3 py-1 text-sm text-[#FFC9B5] transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF6F61]/30" style="--t:2">Render</li>
+                    </ul>
+                </div>
+                    <div class="tilt-zones" aria-hidden="true"><i class="z00"></i><i class="z01"></i><i class="z02"></i><i class="z10"></i><i class="z11"></i><i class="z12"></i><i class="z20"></i><i class="z21"></i><i class="z22"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="mx-auto flex min-h-screen max-w-7xl scroll-mt-0 flex-col justify-center px-[5%] py-20">
+            <h2 class="text-4xl font-bold text-[#F7F0E3] md:text-5xl">Featured Projects</h2>
+            <div class="mt-12 space-y-12 lg:space-y-16">
+            <div class="skill-item" style="--c:0">
+                <div class="glow-card project-card relative grid rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 transition duration-300 lg:grid-cols-12">
+                    <!-- Video: fills the left side and opens the live site -->
+                    <a href="https://ecommerce-tnpb.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Open AniStore live site"
+                       class="group relative block min-h-48 overflow-hidden rounded-t-[15px] bg-[#0e1730] lg:col-span-7 lg:self-center lg:rounded-l-[15px] lg:rounded-tr-none">
+                        <span class="absolute inset-0 flex items-center justify-center px-6 text-center text-lg font-semibold text-[#F7F0E3]/40">AniStore</span>
+                        <video class="relative block h-auto w-full" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/videos/anistore.mp4" type="video/mp4">
+                        </video>
+                        <span class="absolute inset-0 flex items-end justify-end bg-linear-to-t from-[#14213D]/90 via-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                            <span class="rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] px-5 py-2 text-sm font-semibold text-[#14213D]">Visit live site ↗</span>
+                        </span>
+                    </a>
+                    <div class="project-body flex flex-col justify-center p-6 lg:col-span-5 lg:p-8">
+                        <h3 class="text-2xl font-semibold text-[#F7F0E3] lg:text-2xl xl:text-3xl">AniStore</h3>
+                        <p class="mt-3 leading-relaxed">An anime e-commerce site with user accounts and secure Stripe payments.</p>
+                        <a href="https://github.com/prachisharma-py/Ecommerce" target="_blank" rel="noopener noreferrer"
+                           class="project-gh mt-6 inline-block self-start rounded-full border-2 border-[#FF9A8B] px-6 py-2.5 font-semibold text-[#F7F0E3] transition hover:bg-[#FF9A8B] hover:text-[#14213D]">View on GitHub →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-item" style="--c:0">
+                <div class="glow-card project-card relative grid rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 transition duration-300 lg:grid-cols-12">
+                    <!-- Video: fills the left side and opens the live site -->
+                    <a href="https://cafe-and-wifi-is7h.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Open Cafe &amp; WiFi live site"
+                       class="group relative block min-h-48 overflow-hidden rounded-t-[15px] bg-[#0e1730] lg:col-span-7 lg:self-center lg:rounded-l-[15px] lg:rounded-tr-none">
+                        <span class="absolute inset-0 flex items-center justify-center px-6 text-center text-lg font-semibold text-[#F7F0E3]/40">Cafe &amp; WiFi</span>
+                        <video class="relative block h-auto w-full" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/videos/cafe-and-wifi.mp4" type="video/mp4">
+                        </video>
+                        <span class="absolute inset-0 flex items-end justify-end bg-linear-to-t from-[#14213D]/90 via-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                            <span class="rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] px-5 py-2 text-sm font-semibold text-[#14213D]">Visit live site ↗</span>
+                        </span>
+                    </a>
+                    <div class="project-body flex flex-col justify-center p-6 lg:col-span-5 lg:p-8">
+                        <h3 class="text-2xl font-semibold text-[#F7F0E3] lg:text-2xl xl:text-3xl">Cafe &amp; WiFi</h3>
+                        <p class="mt-3 leading-relaxed">A full-stack Flask app to explore, add and filter cafes by Wi-Fi, sockets, toilets and seating, built for remote workers and digital nomads.</p>
+                        <a href="https://github.com/prachisharma-py/Cafe-and-Wifi" target="_blank" rel="noopener noreferrer"
+                           class="project-gh mt-6 inline-block self-start rounded-full border-2 border-[#FF9A8B] px-6 py-2.5 font-semibold text-[#F7F0E3] transition hover:bg-[#FF9A8B] hover:text-[#14213D]">View on GitHub →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-item" style="--c:0">
+                <div class="glow-card project-card relative grid rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 transition duration-300 lg:grid-cols-12">
+                    <!-- Video: fills the left side and opens the live site -->
+                    <a href="https://business-operations-management-api.onrender.com/api/v1/" target="_blank" rel="noopener noreferrer" aria-label="Open Business Operations Management API live site"
+                       class="group relative block min-h-48 overflow-hidden rounded-t-[15px] bg-[#0e1730] lg:col-span-7 lg:self-center lg:rounded-l-[15px] lg:rounded-tr-none">
+                        <span class="absolute inset-0 flex items-center justify-center px-6 text-center text-lg font-semibold text-[#F7F0E3]/40">Business Operations Management API</span>
+                        <video class="relative block h-auto w-full" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                            <source src="assets/videos/business-operations-api.mp4" type="video/mp4">
+                        </video>
+                        <span class="absolute inset-0 flex items-end justify-end bg-linear-to-t from-[#14213D]/90 via-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                            <span class="rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] px-5 py-2 text-sm font-semibold text-[#14213D]">Open live API ↗</span>
+                        </span>
+                    </a>
+                    <div class="project-body flex flex-col justify-center p-6 lg:col-span-5 lg:p-8">
+                        <h3 class="text-2xl font-semibold text-[#F7F0E3] lg:text-2xl xl:text-3xl">Business Operations Management API</h3>
+                        <p class="mt-3 leading-relaxed">A production-ready REST API for managing employees, departments and operations, with JWT login, role-based permissions, automated tests and CI.</p>
+                        <a href="https://github.com/prachisharma-py/business-operations-management-api" target="_blank" rel="noopener noreferrer"
+                           class="project-gh mt-6 inline-block self-start rounded-full border-2 border-[#FF9A8B] px-6 py-2.5 font-semibold text-[#F7F0E3] transition hover:bg-[#FF9A8B] hover:text-[#14213D]">View on GitHub →</a>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+        </section>
+
+        <section id="contact" class="mx-auto flex min-h-screen max-w-7xl scroll-mt-0 flex-col justify-center px-[5%] py-20">
+            <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+                <div>
+                    <h2 class="text-4xl font-bold text-[#F7F0E3] md:text-5xl">Let's Work Together</h2>
+                    <p class="mt-4 max-w-xl text-lg leading-relaxed md:text-xl">Have a project in mind or looking for a Python Backend Developer? Feel free to get in touch. I'd love to hear from you.</p>
+                    <ul class="mt-10 space-y-6">
+                    <li>
+                        <a href="https://mail.google.com/mail/?view=cm&amp;to=prachiisharma.dev@gmail.com" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4">
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] text-[#14213D] transition group-hover:scale-110"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                            <span class="text-xl font-semibold text-[#F7F0E3] transition group-hover:text-[#FF9A8B]">Email</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/prachi-sharma-667061335/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4">
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] text-[#14213D] transition group-hover:scale-110"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.54h.05c.53-1 1.82-2.04 3.75-2.04 4 0 4.75 2.63 4.75 6.05V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V21h-4V9.75Z"/></svg></span>
+                            <span class="text-xl font-semibold text-[#F7F0E3] transition group-hover:text-[#FF9A8B]">LinkedIn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/prachiisharma.112/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4">
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] text-[#14213D] transition group-hover:scale-110"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+                            <span class="text-xl font-semibold text-[#F7F0E3] transition group-hover:text-[#FF9A8B]">Instagram</span>
+                        </a>
+                    </li>
+                    </ul>
+                </div>
+
+                <form action="https://formsubmit.co/prachiisharma.dev@gmail.com" method="POST" class="glow-card relative space-y-5 rounded-2xl border border-[#F7F0E3]/15 bg-linear-to-br from-[#14213D] to-[#FF6F61]/15 p-6 md:p-8">
+                    <input type="hidden" name="_subject" value="New message from my portfolio">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
+                    <h3 class="text-2xl font-semibold text-[#F7F0E3]">Send me a message</h3>
+                    <div>
+                        <label for="name" class="mb-2 block text-sm text-[#F7F0E3]/70">Name</label>
+                        <input id="name" type="text" name="name" required autocomplete="name" placeholder="Your name" class="w-full rounded-xl border border-[#F7F0E3]/20 bg-[#0e1730] px-4 py-3 text-[#F7F0E3] placeholder:text-[#F7F0E3]/40 focus:border-[#FF6F61] focus:outline-none focus:ring-2 focus:ring-[#FF6F61]/40">
+                    </div>
+                    <div>
+                        <label for="email" class="mb-2 block text-sm text-[#F7F0E3]/70">Email</label>
+                        <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com" class="w-full rounded-xl border border-[#F7F0E3]/20 bg-[#0e1730] px-4 py-3 text-[#F7F0E3] placeholder:text-[#F7F0E3]/40 focus:border-[#FF6F61] focus:outline-none focus:ring-2 focus:ring-[#FF6F61]/40">
+                    </div>
+                    <div>
+                        <label for="message" class="mb-2 block text-sm text-[#F7F0E3]/70">Message</label>
+                        <textarea id="message" name="message" rows="4" required placeholder="Tell me a little about your project" class="w-full rounded-xl border border-[#F7F0E3]/20 bg-[#0e1730] px-4 py-3 text-[#F7F0E3] placeholder:text-[#F7F0E3]/40 focus:border-[#FF6F61] focus:outline-none focus:ring-2 focus:ring-[#FF6F61]/40 resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full rounded-full bg-linear-to-r from-[#FF6F61] to-[#FFC9B5] px-8 py-3.5 text-lg font-semibold text-[#14213D] shadow-lg shadow-[#FF6F61]/30 transition hover:-translate-y-0.5 hover:shadow-[#FF6F61]/50">Send Message →</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-[#F7F0E3]/10 bg-linear-to-b from-transparent to-[#FF6F61]/10">
+        <div class="mx-auto max-w-7xl px-[5%] py-10">
+            <div class="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+                <div>
+                    <p class="text-2xl font-bold text-[#F7F0E3]">Prachi Sharma</p>
+                    <p class="mt-1 text-[#F7F0E3]/70">Python Backend Developer</p>
+                </div>
+                <div class="flex gap-3">
+                    <a href="https://mail.google.com/mail/?view=cm&amp;to=prachiisharma.dev@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F0E3]/20 text-[#F7F0E3] transition hover:-translate-y-0.5 hover:border-transparent hover:bg-linear-to-r hover:from-[#FF6F61] hover:to-[#FFC9B5] hover:text-[#14213D]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+                    <a href="https://github.com/prachisharma-py" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F0E3]/20 text-[#F7F0E3] transition hover:-translate-y-0.5 hover:border-transparent hover:bg-linear-to-r hover:from-[#FF6F61] hover:to-[#FFC9B5] hover:text-[#14213D]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                    <a href="https://www.linkedin.com/in/prachi-sharma-667061335/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F0E3]/20 text-[#F7F0E3] transition hover:-translate-y-0.5 hover:border-transparent hover:bg-linear-to-r hover:from-[#FF6F61] hover:to-[#FFC9B5] hover:text-[#14213D]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.54h.05c.53-1 1.82-2.04 3.75-2.04 4 0 4.75 2.63 4.75 6.05V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V21h-4V9.75Z"/></svg></a>
+                    <a href="https://www.instagram.com/prachiisharma.112/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F0E3]/20 text-[#F7F0E3] transition hover:-translate-y-0.5 hover:border-transparent hover:bg-linear-to-r hover:from-[#FF6F61] hover:to-[#FFC9B5] hover:text-[#14213D]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col items-center gap-3 border-t border-[#F7F0E3]/10 pt-6 text-sm text-[#F7F0E3]/60 md:flex-row md:justify-between">
+                <p>© 2026 Prachi Sharma. All Rights Reserved.</p>
+                <a href="#home" class="font-semibold text-[#FF9A8B] transition hover:text-[#FFC9B5]">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
