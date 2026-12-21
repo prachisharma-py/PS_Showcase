@@ -1,5 +1,2 @@
 # Dependencies
 node_modules/
-
-# Generated Tailwind CSS
-css/output.css
