@@ -81,6 +81,7 @@
             content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
             background: conic-gradient(from var(--angle), transparent 0%, transparent 65%, #FF6F61 85%, #FFC9B5 95%, transparent 100%);
             -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
             -webkit-mask-composite: xor; mask-composite: exclude;
             animation: spin 7s linear infinite; animation-delay: calc(var(--c, 0) * -1.7s);
         }
