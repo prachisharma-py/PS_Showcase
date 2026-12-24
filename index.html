@@ -152,9 +152,13 @@
         .quote:has([name="budget"]:checked) .seg3,
         .quote:has([name="email"]:valid:not(:placeholder-shown)) .seg4 { background: #FF6F61; }
         .portrait {
-            -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-            -webkit-mask-composite: source-in; mask-composite: intersect;
+            -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+        }
+        @media (max-width: 767px) {
+            header:has(#menu-open:target) #menu { display: flex; }
+            header:has(#menu-open:target) .burger-open { display: none; }
+            header:has(#menu-open:target) .burger-close { display: block; }
         }
     </style>
 </head>
@@ -162,15 +166,19 @@
 
     <header class="sticky top-0 z-50 px-4 pt-4">
         <nav class="relative ml-auto flex w-fit items-center rounded-full border border-[#F7F0E3]/15 bg-[#14213D]/80 px-4 py-3 shadow-lg backdrop-blur md:mx-auto">
-            <input type="checkbox" id="menu-toggle" class="peer sr-only" aria-label="Toggle menu">
-            <label for="menu-toggle" class="text-[#F7F0E3] peer-focus-visible:outline md:hidden">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="2" stroke-linecap="round" aria-hidden="true">
+<span id="menu-open" class="fixed left-0 top-0 h-0 w-0" aria-hidden="true"></span>
+            <a href="#menu-open" class="burger-open text-[#F7F0E3] md:hidden" aria-label="Open menu">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <path d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
-            </label>
+            </a>
+            <a href="#menu-closed" class="burger-close hidden text-[#F7F0E3] md:hidden" aria-label="Close menu">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+            </a>
 
-            <ul class="peer-checked:flex absolute right-0 top-full mt-2 hidden w-52 flex-col gap-5 rounded-lg border border-[#F7F0E3]/15 bg-[#14213D] p-6 md:static md:flex md:w-auto md:flex-row md:gap-6 md:mt-0 md:border-0 md:bg-transparent md:p-0">
+            <ul id="menu" class="absolute right-0 top-full mt-2 hidden w-52 flex-col gap-5 rounded-lg border border-[#F7F0E3]/15 bg-[#14213D] p-6 md:static md:flex md:w-auto md:flex-row md:gap-6 md:mt-0 md:border-0 md:bg-transparent md:p-0">
                 <li><a href="#home" class="rounded-full px-4 py-2 text-[#F7F0E3] transition-colors hover:bg-linear-to-r hover:from-[#FF9A8B] hover:to-[#FFC9B5] hover:text-[#14213D]">Home</a></li>
                 <li><a href="#about" class="rounded-full px-4 py-2 text-[#F7F0E3] transition-colors hover:bg-linear-to-r hover:from-[#FF9A8B] hover:to-[#FFC9B5] hover:text-[#14213D]">About</a></li>
                 <li><a href="#skills" class="rounded-full px-4 py-2 text-[#F7F0E3] transition-colors hover:bg-linear-to-r hover:from-[#FF9A8B] hover:to-[#FFC9B5] hover:text-[#14213D]">Skills</a></li>
@@ -208,14 +216,14 @@
 
         <section id="about" class="mx-auto flex min-h-screen max-w-7xl scroll-mt-0 flex-col justify-center px-[5%] py-20">
             <h2 class="text-4xl font-bold text-[#F7F0E3] md:text-5xl">About Me</h2>
-            <div class="mt-10 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-                <div class="space-y-5 text-lg leading-relaxed md:text-xl">
+            <div class="mt-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+                <div class="min-w-0 space-y-5 text-lg leading-relaxed md:text-xl">
                     <p class="text-2xl font-semibold text-[#F7F0E3] md:text-3xl">I build the part of your app or website that users never see.</p>
                     <p>Behind every good app or website is a backend that quietly does its job: storing data safely, handling logins and payments, and staying fast when more people show up. That’s the part I build.</p>
                     <p>I work in Python with Django, DRF and Flask, and I’ve practised third-party integrations like Stripe in my own projects. What I care about most is getting the basics right: clear structure, secure access and code someone else can read.</p>
                     <p>I start by listening to the problem you’re trying to solve, then suggest the simplest solution that works. When you work with me, you get honest timelines, regular updates and a backend that’s ready to grow with your project.</p>
                 </div>
-            <div class="space-y-10">
+            <div class="min-w-0 space-y-10">
                     <div>
                         <h3 class="text-xl font-semibold text-[#F7F0E3]">How I work</h3>
                         <div class="relative mt-2 h-32">
@@ -246,7 +254,7 @@
                             <span class="h-3 w-3 rounded-full bg-[#FFC9B5]"></span>
                             <span class="h-3 w-3 rounded-full bg-[#F7F0E3]/40"></span>
                         </div>
-                        <pre class="overflow-x-auto px-6 py-6 font-mono text-base leading-relaxed text-[#F7F0E3]" aria-label="Example Django REST Framework view"><code><span class="type" style="--n:35; animation-name: type0; animation-timing-function: steps(35, end)"><span class="text-[#FF9A8B]">class</span> <span class="text-[#FFC9B5]">ProjectListView</span>(ListAPIView):</span>
+                        <pre class="max-w-full overflow-x-auto px-4 py-5 font-mono text-[11px] leading-relaxed text-[#F7F0E3] sm:px-6 sm:py-6 sm:text-sm md:text-base" aria-label="Example Django REST Framework view"><code><span class="type" style="--n:35; animation-name: type0; animation-timing-function: steps(35, end)"><span class="text-[#FF9A8B]">class</span> <span class="text-[#FFC9B5]">ProjectListView</span>(ListAPIView):</span>
 <span class="type" style="--n:36; animation-name: type1; animation-timing-function: steps(36, end)">    queryset = Project.objects.all()</span>
 <span class="type" style="--n:40; animation-name: type2; animation-timing-function: steps(40, end)">    serializer_class = ProjectSerializer</span>
 <span class="type" style="--n:42; animation-name: type3; animation-timing-function: steps(42, end)">    permission_classes = [IsAuthenticated]</span></code></pre>
@@ -428,7 +436,7 @@
         </section>
 
         <section id="contact" class="mx-auto flex min-h-screen max-w-7xl scroll-mt-0 flex-col justify-center px-[5%] py-20">
-            <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
                 <div>
                     <h2 class="text-4xl font-bold text-[#F7F0E3] md:text-5xl">Let's Work Together</h2>
                     <p class="mt-4 max-w-xl text-lg leading-relaxed md:text-xl">Have a project in mind or looking for a Python Backend Developer? Feel free to get in touch. I'd love to hear from you.</p>
