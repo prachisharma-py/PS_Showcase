@@ -2,7 +2,7 @@
 
 Personal portfolio website of **Prachi Sharma**, a Python backend developer.
 
-**Live site:** https://psshowcase.vercel.app/
+**Live site:** https://prachisharma.vercel.app/
 
 ## About
 
